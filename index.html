@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyBlome — Where Every Bite Blossoms Into Happiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- decorative sparkle canvas -->
+<div class="sparkle-field" id="sparkleField" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="logo">
+      <svg class="logo-flower" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="var(--rose)">
+          <ellipse cx="20" cy="10" rx="6" ry="9"/>
+          <ellipse cx="20" cy="30" rx="6" ry="9"/>
+          <ellipse cx="10" cy="20" rx="9" ry="6"/>
+          <ellipse cx="30" cy="20" rx="9" ry="6"/>
+        </g>
+        <circle cx="20" cy="20" r="5" fill="var(--gold)"/>
+      </svg>
+      <span class="logo-text">BabyBlome</span>
+      <svg class="logo-spark logo-spark--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z"/></svg>
+      <svg class="logo-spark logo-spark--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z"/></svg>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#veg-menu">Veg Menu</a>
+      <a href="#nonveg-menu">Non-Veg Menu</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" class="nav-cta">Book a Table</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://i.pinimg.com/236x/67/a0/51/67a0513199f41dea56d3376ef08eadad.jpg" alt="BabyBlome restaurant interior with warm lighting">
+    <div class="hero-veil"></div>
+  </div>
+  <div class="hero-petals" aria-hidden="true">
+    <span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">✨ Jubilee Hills, Hyderabad ✨</p>
+    <h1>Welcome to <span class="script">BabyBlome</span></h1>
+    <p class="hero-sub">Where Every Bite Blossoms Into Happiness.</p>
+    <div class="hero-btns">
+      <a href="#veg-menu" class="btn btn--primary">🍽 View Menu</a>
+      <a href="#book" class="btn btn--ghost">📅 Book a Table</a>
+    </div>
+  </div>
+  <a href="#veg-menu" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ VEG MENU ============ -->
+<section class="menu-section" id="veg-menu">
+  <div class="quotebanner warm-quote">
+    <p>
+      <span class="quote-line">“Savor every bite in warm pink luxury,</span><br>
+      <span class="quote-line">where every dish becomes a soft celebration.”</span>
+    </p>
+  </div>
+  <div class="today-specials">
+    <div class="specials-head">
+      <p class="eyebrow">✨ Today’s Special</p>
+      <h3>Chef Picks</h3>
+    </div>
+    <div class="specials-grid">
+      <article class="special-card">
+        <h4>Paneer Butter Masala</h4>
+        <span class="special-tag">Veg</span>
+      </article>
+      <article class="special-card">
+        <h4>Chicken Tikka</h4>
+        <span class="special-tag">Non-Veg</span>
+      </article>
+      <article class="special-card">
+        <h4>Veg Biryani</h4>
+        <span class="special-tag">Veg</span>
+      </article>
+      <article class="special-card">
+        <h4>Butter Chicken</h4>
+        <span class="special-tag">Non-Veg</span>
+      </article>
+    </div>
+  </div>
+  <div class="section-head">
+    <p class="eyebrow">🌱 Fresh &amp; Garden Grown</p>
+    <h2>Veg Menu</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+
+  <div class="menu-search">
+    <input id="vegSearch" type="search" placeholder="Search veg dishes..." aria-label="Search veg menu">
+    <div class="search-message" id="vegSearchMessage" aria-live="polite"></div>
+  </div>
+
+  <div class="menu-section-inner">
+    <div class="menu-main">
+      <div class="menu-group">
+        <h3 class="group-title">Starters</h3>
+    <div class="card-grid" data-reveal>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.cookwithmanali.com/wp-content/uploads/2015/07/Restaurant-Style-Recipe-Paneer-Tikka.jpg" alt="Paneer Tikka"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Paneer Tikka</h4><span class="price">₹299</span></div>
+          <p>Grilled cottage cheese with aromatic spices</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUcuoXJ4ETLwjaZlIQTD23PACu3T1FLG4AQbn9AWE0L9nPvyh13nNoV1E&s=10" alt="Veg Spring Roll"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Veg Spring Roll</h4><span class="price">₹249</span></div>
+          <p>Crispy rolls stuffed with fresh vegetables</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.kuchpakrahahai.in/wp-content/uploads/2021/09/How-to-make-crispy-corn.jpg" alt="Crispy Corn"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Crispy Corn</h4><span class="price">₹229</span></div>
+          <p>Crunchy golden fried sweet corn</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3 class="group-title">Main Course</h3>
+    <div class="card-grid" data-reveal>
+      <article class="food-card">
+        <div class="food-img"><img src="https://celloindia.co.in/cdn/shop/articles/09e4acfe3778136b196f0202b45f49d5_60e19218-7883-44c2-987f-76a01e6f3606_394x.jpg?v=1739959151" alt="Paneer Butter Masala"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Paneer Butter Masala</h4><span class="price">₹349</span></div>
+          <p>Rich creamy tomato gravy</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.cubesnjuliennes.com/wp-content/uploads/2018/07/Vegetable-Dum-Biryani-recipe.jpg" alt="Veg Biryani"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Veg Biryani</h4><span class="price">₹329</span></div>
+          <p>Aromatic basmati rice with vegetables</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.spiceupthecurry.com/wp-content/uploads/2021/02/kadai-paneer-2.jpg" alt="Kadai Paneer"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Kadai Paneer</h4><span class="price">₹359</span></div>
+          <p>Cottage cheese cooked with capsicum &amp; spices</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3 class="group-title">⭐ Special Veg</h3>
+    <div class="card-grid card-grid--wide" data-reveal>
+      <article class="food-card food-card--signature">
+        <div class="food-img"><img src="https://content.jdmagicbox.com/v2/comp/mumbai/k9/022pxx22.xx22.220811094333.w9k9/catalogue/the-royal-thali-pure-veg-andheri-east-mumbai-north-indian-delivery-restaurants-y6dsqh4upa.jpg" alt="BabyBlome Veg Thali"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>BabyBlome Veg Thali</h4><span class="price">₹699</span></div>
+          <p>Complete royal vegetarian meal</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card food-card--signature">
+        <div class="food-img"><img src="https://i.redd.it/an0uohazunj71.jpg" alt="Royal Paneer Platter"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Royal Paneer Platter</h4><span class="price">₹799</span></div>
+          <p>Chef's signature paneer assortment</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+    <aside class="menu-sidebar">
+      <div class="sidebar-card">
+        <h3>More Veg Favorites</h3>
+        <ul class="sidebar-list">
+          <li><strong>Malai Kofta</strong><span>₹319</span></li>
+          <li><strong>Gobi Manchurian</strong><span>₹289</span></li>
+          <li><strong>Mixed Veg Kadhai</strong><span>₹339</span></li>
+          <li><strong>Paneer Lababdar</strong><span>₹369</span></li>
+          <li><strong>Spinach Dal</strong><span>₹259</span></li>
+          <li><strong>Veg Cheesy Naan</strong><span>₹149</span></li>
+        </ul>
+      </div>
+      <div class="sidebar-card sidebar-highlight">
+        <h3>Seasonal Garden Picks</h3>
+        <p>Choose from a lush selection of vibrant veg dishes, freshly plated with aromatic spices and warming rose accents.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ NON-VEG MENU ============ -->
+<section class="menu-section menu-section--alt" id="nonveg-menu">
+  <div class="section-head">
+    <p class="eyebrow">🍗 Smoked, Grilled &amp; Slow-Cooked</p>
+    <h2>Non-Veg Menu</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+
+  <div class="menu-search">
+    <input id="nonvegSearch" type="search" placeholder="Search non-veg dishes..." aria-label="Search non-veg menu">
+    <div class="search-message" id="nonvegSearchMessage" aria-live="polite"></div>
+  </div>
+
+  <div class="menu-group">
+    <h3 class="group-title">Starters</h3>
+    <div class="card-grid" data-reveal>
+      <article class="food-card">
+        <div class="food-img"><img src="https://sinfullyspicy.com/wp-content/uploads/2014/03/1200-by-1800-images-2.jpg" alt="Chicken Tikka"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Chicken Tikka</h4><span class="price">₹399</span></div>
+          <p>Smoky grilled chicken</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXBgXV3QNTQzLYS3BTqalUpuvzstNDyJbVyuf8z5Mh1Eb3d6H_3fPoIacn&s=10" alt="Chicken Lollipop"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Chicken Lollipop</h4><span class="price">₹379</span></div>
+          <p>Crispy spicy chicken wings</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.recipetineats.com/tachyon/2020/01/Fish-Fingers_8.jpg" alt="Fish Fingers"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Fish Fingers</h4><span class="price">₹449</span></div>
+          <p>Golden fried fish strips</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3 class="group-title">Main Course</h3>
+    <div class="card-grid" data-reveal>
+      <article class="food-card">
+        <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbtBbYy6hwZdYxouyYL-Q9QGoIMokD3A_DdiZCiS6bC8yAW__60YtLtFyu&s=10" alt="Butter Chicken"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Butter Chicken</h4><span class="price">₹499</span></div>
+          <p>Creamy North Indian classic</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg" alt="Chicken Biryani"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Chicken Biryani</h4><span class="price">₹449</span></div>
+          <p>Fragrant Hyderabadi biryani</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card">
+        <div class="food-img"><img src="https://static.toiimg.com/thumb/53192600.cms?width=1200&height=900" alt="Mutton Rogan Josh"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Mutton Rogan Josh</h4><span class="price">₹599</span></div>
+          <p>Slow-cooked Kashmiri-style curry</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3 class="group-title">⭐ Chef's Special</h3>
+    <div class="card-grid card-grid--wide" data-reveal>
+      <article class="food-card food-card--signature">
+        <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGnyJdjaOyXwdOWZ3O0_ilj7rgSMKw17AW-IATih0Pk0q6oRWSE8cpROnH&s=10" alt="BabyBlome BBQ Platter"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>BabyBlome BBQ Platter</h4><span class="price">₹999</span></div>
+          <p>Assorted grilled meats</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+      <article class="food-card food-card--signature">
+        <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVDmYzYVAFu9JVOQnloUp33FLdKz-jFvPv0kKMIdwp1bhPr0wJpjD6tIa&s=10" alt="Seafood Feast"></div>
+        <div class="food-body">
+          <div class="food-top"><h4>Seafood Feast</h4><span class="price">₹1199</span></div>
+          <p>Premium seafood platter</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESSERTS ============ -->
+<section class="menu-section" id="desserts">
+  <div class="section-head">
+    <p class="eyebrow">🍰 Sweet Endings</p>
+    <h2>Desserts</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+  <div class="menu-search">
+    <input id="dessertSearch" type="search" placeholder="Search desserts..." aria-label="Search desserts">
+    <div class="search-message" id="dessertSearchMessage" aria-live="polite"></div>
+  </div>
+  <div class="card-grid card-grid--four" data-reveal>
+    <article class="food-card">
+      <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8ChvkfOxw0ZQs4XhBF9Q_jqoU9qA_olZnP3msCVSNb2vCBAVbp75pe5eD&s=10" alt="Chocolate Lava Cake"></div>
+      <div class="food-body">
+        <div class="food-top"><h4>Chocolate Lava Cake</h4><span class="price">₹199</span></div>
+        <p>Warm chocolate cake with molten center</p>
+        <button class="btn-order">Order Now</button>
+      </div>
+    </article>
+    <article class="food-card">
+      <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9-9jl-Q_dM44TuNCZeY1iUx7Hm9JTfqekBKOB2U3Psfhfo9L_p4fzzSQ&s=10" alt="Gulab Jamun"></div>
+      <div class="food-body">
+        <div class="food-top"><h4>Gulab Jamun</h4><span class="price">₹149</span></div>
+        <p>Soft syrup-soaked dumplings</p>
+        <button class="btn-order">Order Now</button>
+      </div>
+    </article>
+    <article class="food-card">
+      <div class="food-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6vBUTJT-QwzzF2DRYet1dxWo3sgK2y9hAzVO0FZfkkQ9fkimj6TzCazo&s=10" alt="Cheesecake"></div>
+      <div class="food-body">
+        <div class="food-top"><h4>Cheesecake</h4><span class="price">₹249</span></div>
+        <p>Creamy baked cheesecake</p>
+        <button class="btn-order">Order Now</button>
+      </div>
+    </article>
+    <article class="food-card">
+      <div class="food-img"><img src="https://ticktocktea.com/cdn/shop/articles/Ice-Cream-Sundae-800x800px-min.jpg?v=1657010846" alt="Ice Cream Sundae"></div>
+      <div class="food-body">
+        <div class="food-top"><h4>Ice Cream Sundae</h4><span class="price">₹179</span></div>
+        <p>Ice cream topped with chocolate sauce</p>
+        <button class="btn-order">Order Now</button>
+      </div>
+    </article>
+
+  </div>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery-section" id="gallery">
+  <div class="section-head">
+    <p class="eyebrow">🖼 A Glimpse Inside</p>
+    <h2>Gallery</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+  <div class="masonry" id="galleryGrid">
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-wfvkfltRVA0N7M-x9BXL75WSeaLEmqKo8GnAy05IaA&s=10" alt="Restaurant exterior"></div>
+    <div class="masonry-item"><img src="data:image/jpeg;base64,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" alt="Restaurant interior"></div>
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT069IodzZGK9lviqBkJ1gLXMYK4b6hbwqNhWnjPGCUag&s=10" alt="Dining tablehttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT069IodzZGK9lviqBkJ1gLXMYK4b6hbwqNhWnjPGCUag&s=10s"></div>
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ92T5vM4huHCUejl1BOkXyrOcE6RcgFcjt79Py-m1p0qqcveDRufhzgA&s=10" alt="Family dining"></div>
+    <div class="masonry-item"><img src="https://gallerykitchendesign.co.uk/wp-content/uploads/2018/12/Restaurant-Bar-Design.jpg" alt="Chef preparing food"></div>
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxk2ezUnF4Jd-8QNXrV0-jTYO8X3Pbh9-Go0T15bWMIJJL6PP1qLfxfH8m&s=10" alt="Veg dishes"></div>
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-gEzyuoNoUjyxx9Nn2CZewO9aAnVFdJrBNu7HsVBRA&s=10" alt="Non-veg dishes"></div>
+    <div class="masonry-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSERlDrR-g4_AuJh3Pc6dF7rO3rQVSm65jLonsFTPIfXWPxuUIELmJ4mEk&s=10" alt="Desserts"></div>
+    <div class="masonry-item"><img src="https://i.pinimg.com/originals/a9/9a/13/a99a139a4c8c753d36954d6b122a7b98.jpg?sharpen=true" alt="Drinks"></div>
+    <div class="masonry-item"><img src="https://i.pinimg.com/236x/9b/19/e4/9b19e4a301d1bda5c5b2904550b56777.jpg" alt="Happy customers"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      
+      <img src="https://img.magnific.com/free-photo/composition-valentine-s-day-dinner-pink-background-with-copy-space_23-2148392156.jpg?semt=ais_hybrid&w=740&q=80PP" alt="BabyBlome restaurant">
+      <div class="about-img-frame" aria-hidden="true"></div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">❤️ Our Story</p>
+      <h2>About <span class="script">BabyBlome</span></h2>
+      <p>BabyBlome is a premium family restaurant offering authentic vegetarian and non-vegetarian cuisine prepared with the freshest ingredients. Our warm ambiance, exceptional service, and beautifully crafted dishes make every visit a memorable dining experience.</p>
+      <div class="about-stats">
+        <div><strong>12+</strong><span>Years of Craft</span></div>
+        <div><strong>60+</strong><span>Signature Dishes</span></div>
+        <div><strong>4.9★</strong><span>Guest Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / BOOK ============ -->
+<section class="contact-section" id="contact">
+  <div class="section-head">
+    <p class="eyebrow">📍 Visit Us</p>
+    <h2>Contact &amp; Reservations</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-card">
+      <div class="contact-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMNLXklqsyD1WqBlw_FtVhHrpCVDXJX6eFB-7CizCw_daajcP5K07RfBXA&s=10" alt="BabyBlome restaurant building"></div>
+      <ul class="contact-info">
+        <li>📍 Plot 25, Jubilee Hills, Hyderabad, Telangana – 500033</li>
+        <li>📞 +91 98765 43210</li>
+        <li>📧 contact@babyblome.com</li>
+        <li>🕒 Open Daily: 11:00 AM – 11:00 PM</li>
+      </ul>
+      <div class="map-embed">
+        <iframe title="BabyBlome location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Jubilee+Hills,Hyderabad,Telangana&output=embed"></iframe>
+      </div>
+    </div>
+
+    <form class="book-form" id="book" novalidate>
+      <h3>📅 Book a Table</h3>
+      <div class="form-row">
+        <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+        <label>Phone<input type="tel" name="phone" placeholder="Your phone" required></label>
+      </div>
+      <div class="form-row">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Time<input type="time" name="time" required></label>
+      </div>
+      <label>Guests
+        <select name="guests">
+          <option>1–2 Guests</option>
+          <option>3–4 Guests</option>
+          <option>5–8 Guests</option>
+          <option>9+ Guests</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn--primary btn--full">Confirm Booking ✦</button>
+      <p class="form-note" id="formNote" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews-section">
+  <div class="section-head">
+    <p class="eyebrow">⭐ Loved by Guests</p>
+    <h2>Customer Reviews</h2>
+    <div class="flourish" aria-hidden="true">❀ ── ✦ ── ❀</div>
+  </div>
+  <div class="review-grid" data-reveal>
+    <article class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"The food was amazing and the ambience was beautiful!"</p>
+      <div class="reviewer"><img src="https://picsum.photos/seed/reviewer-1/80/80" alt=""><span>Ananya R.</span></div>
+    </article>
+    <article class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"One of the best family restaurants in Hyderabad."</p>
+      <div class="reviewer"><img src="https://picsum.photos/seed/reviewer-2/80/80" alt=""><span>Rohit K.</span></div>
+    </article>
+    <article class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Highly recommend the BabyBlome Veg Thali."</p>
+      <div class="reviewer"><img src="https://picsum.photos/seed/reviewer-3/80/80" alt=""><span>Divya M.</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo logo--footer">
+        <svg class="logo-flower" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="var(--rose)">
+            <ellipse cx="20" cy="10" rx="6" ry="9"/>
+            <ellipse cx="20" cy="30" rx="6" ry="9"/>
+            <ellipse cx="10" cy="20" rx="9" ry="6"/>
+            <ellipse cx="30" cy="20" rx="9" ry="6"/>
+          </g>
+          <circle cx="20" cy="20" r="5" fill="var(--gold)"/>
+        </svg>
+        <span class="logo-text">BabyBlome</span>
+      </a>
+      <p>Where every bite blossoms into happiness.</p>
+    </div>
+
+    <div class="footer-links">
+      <h5>Explore</h5>
+      <a href="#home">Home</a>
+      <a href="#veg-menu">Veg Menu</a>
+      <a href="#nonveg-menu">Non-Veg Menu</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-contact">
+      <h5>Reach Us</h5>
+      <p>📍 Plot 25, Jubilee Hills, Hyderabad – 500033</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 contact@babyblome.com</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="Facebook">◈</a>
+        <a href="#" aria-label="X">✕</a>
+      </div>
+    </div>
+
+    <div class="footer-news">
+      <h5>Newsletter</h5>
+      <p>Sweet updates, straight to your inbox.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 BabyBlome. All rights reserved.</p>
+    <p>Made with ❤️</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- ============ CART WIDGET ============ -->
+<div class="cart-widget" id="cartWidget" aria-live="polite">
+  <button class="cart-btn" type="button" id="cartBtn" aria-label="Open cart">
+    <span class="cart-icon" aria-hidden="true">🛒</span>
+    <span class="cart-text">Cart</span>
+    <span class="cart-badge" id="cartCount">0</span>
+    <span class="cart-total" id="cartTotal">₹0</span>
+  </button>
+
+  <div class="cart-pop" id="cartPop" role="dialog" aria-label="Cart details">
+    <div class="cart-pop-head">
+      <div>
+        <div class="cart-pop-title">Your Cart</div>
+        <div class="cart-pop-sub" id="cartPopSummary">0 items · ₹0</div>
+      </div>
+      <button class="cart-clear" type="button" id="cartClearBtn">Clear</button>
+    </div>
+    <div class="cart-coupon">
+      <input type="text" id="couponCode" placeholder="Enter coupon code" aria-label="Coupon code">
+      <button class="cart-coupon-btn" type="button" id="applyCouponBtn">Apply</button>
+    </div>
+    <div class="coupon-message" id="couponMessage">Try code <strong>BABYBLOME10</strong> for 10% off.</div>
+    <div class="cart-items" id="cartItems">Loading...</div>
+    <div class="cart-pop-foot">
+      <button class="btn btn--primary btn--full" type="button" id="checkoutBtn">Checkout ✦</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
