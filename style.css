@@ -189,6 +189,42 @@ h1, h2, h3, h4 { font-family: var(--font-serif); margin: 0; color: var(--ink); }
 .section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; padding: 0 24px; }
 .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 500; }
 
+.cocktail-float {
+  position: fixed; top: 24px; right: 24px; z-index: 120;
+  border: none; border-radius: 999px; padding: 12px 16px;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  color: var(--ink); box-shadow: var(--shadow-card);
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cocktail-float:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 34px -16px rgba(198,108,143,0.45); }
+.cocktail-panel {
+  position: fixed; top: 86px; right: 24px; z-index: 119;
+  width: min(320px, calc(100vw - 32px));
+  padding: 18px; border-radius: 24px;
+  background: rgba(255,248,246,0.96); backdrop-filter: blur(12px);
+  border: 1px solid rgba(246,175,203,0.35); box-shadow: var(--shadow-soft);
+  transform: translateY(-12px); opacity: 0; pointer-events: none;
+  transition: all 0.28s ease;
+}
+.cocktail-panel.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.cocktail-panel__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cocktail-panel__head h3 { font-size: 1.1rem; color: var(--ink); }
+.cocktail-close { border: none; background: transparent; font-size: 1rem; cursor: pointer; color: var(--ink-soft); }
+.cocktail-list { display: grid; gap: 8px; margin-bottom: 10px; }
+.cocktail-item {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 14px;
+  background: rgba(248,200,220,0.24); color: var(--ink); border: 1px solid transparent; font: inherit; text-align: left;
+}
+.cocktail-item:hover { border-color: rgba(246,175,203,0.45); }
+.cocktail-item span { color: var(--gold-deep); font-weight: 600; }
+.cocktail-list--drinks { margin-top: 6px; }
+
+@media (max-width: 700px) {
+  .cocktail-float { top: 16px; right: 16px; padding: 10px 14px; }
+  .cocktail-panel { top: 72px; right: 16px; }
+}
+
 .menu-section { padding: 110px 6vw 60px; }
 .menu-section--alt { background: linear-gradient(180deg, var(--pink) 0%, #FBDCE9 100%); }
 .menu-group { max-width: 1240px; margin: 0 auto 64px; }
@@ -427,9 +463,35 @@ h1, h2, h3, h4 { font-family: var(--font-serif); margin: 0; color: var(--ink); }
   font-size: 0.88rem;
   box-shadow: 0 14px 30px -22px rgba(198,108,143,0.45);
 }
+.bar-search {
+  max-width: 760px;
+  margin: 24px auto 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.bar-search input {
+  flex: 1 1 320px;
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,99,132,0.2);
+  background: rgba(255,255,255,0.95);
+  color: var(--ink);
+  box-shadow: inset 0 1px 8px rgba(91,36,54,0.08);
+}
+.bar-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 8px;
+  color: var(--gold-deep);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
 .bar-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 26px;
   max-width: 1240px;
   margin: 0 auto 24px;
@@ -465,7 +527,9 @@ h1, h2, h3, h4 { font-family: var(--font-serif); margin: 0; color: var(--ink); }
 .bar-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .bar-card:hover .bar-img img { transform: scale(1.06); }
 .bar-body { padding: 22px; }
-.bar-body h4 { font-size: 1.18rem; margin-bottom: 6px; }
+.bar-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.bar-body h4 { font-size: 1.18rem; margin: 0; }
+.bar-price { font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
 .bar-type { display: inline-block; margin-bottom: 12px; font-size: 0.86rem; color: var(--gold-deep); letter-spacing: 0.08em; text-transform: uppercase; }
 .bar-body p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
 .bar-note {

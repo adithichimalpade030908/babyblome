@@ -32,6 +32,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const open = mainNav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', open);
   });
+
+  /* ---- floating cocktail panel ---- */
+  const cocktailToggle = document.getElementById('cocktailToggle');
+  const cocktailPanel = document.getElementById('cocktailPanel');
+  const cocktailClose = document.getElementById('cocktailClose');
+
+  if (cocktailToggle && cocktailPanel) {
+    const togglePanel = () => {
+      const isOpen = cocktailPanel.classList.toggle('open');
+      cocktailToggle.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    cocktailToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      togglePanel();
+    });
+    cocktailClose?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      cocktailPanel.classList.remove('open');
+      cocktailToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    cocktailPanel.querySelectorAll('.quick-link').forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        cocktailPanel.classList.remove('open');
+        cocktailToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!cocktailPanel.contains(event.target) && !cocktailToggle.contains(event.target)) {
+        cocktailPanel.classList.remove('open');
+        cocktailToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   mainNav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('open');
@@ -172,6 +213,35 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMenuSearch('veg-menu', 'vegSearch', 'vegSearchMessage');
   setupMenuSearch('nonveg-menu', 'nonvegSearch', 'nonvegSearchMessage');
   setupMenuSearch('desserts', 'dessertSearch', 'dessertSearchMessage');
+
+  const barSearchInput = document.getElementById('barSearch');
+  const barSearchMessage = document.getElementById('barSearchMessage');
+  const barCards = Array.from(document.querySelectorAll('.bar-card'));
+
+  if (barSearchInput && barSearchMessage) {
+    barSearchInput.addEventListener('input', () => {
+      const query = barSearchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      barCards.forEach(card => {
+        const title = card.querySelector('h4')?.textContent?.trim().toLowerCase() || '';
+        const type = card.querySelector('.bar-type')?.textContent?.trim().toLowerCase() || '';
+        const description = card.querySelector('p')?.textContent?.trim().toLowerCase() || '';
+        const matches = !query || title.includes(query) || type.includes(query) || description.includes(query);
+
+        card.style.display = matches ? '' : 'none';
+        if (matches) visibleCount += 1;
+      });
+
+      if (!query) {
+        barSearchMessage.textContent = '';
+      } else if (visibleCount === 0) {
+        barSearchMessage.textContent = 'No matching bottles found.';
+      } else {
+        barSearchMessage.textContent = `${visibleCount} bottle${visibleCount === 1 ? '' : 's'} found.`;
+      }
+    });
+  }
 
   function renderRatingStars(score) {
     const full = Math.floor(score);
