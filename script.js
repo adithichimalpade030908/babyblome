@@ -297,9 +297,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.btn-order').forEach(btn => {
     btn.addEventListener('click', async () => {
       try {
-        const card = btn.closest('.food-card');
-        const dishName = card.querySelector('h4').textContent.trim();
-        const priceText = card.querySelector('.price').textContent.replace(/[₹,\s]/g, '');
+        const card = btn.closest('.food-card') || btn.closest('.bar-card');
+        const dishName = card?.querySelector('h4')?.textContent?.trim();
+        const priceEl = card?.querySelector('.price') || card?.querySelector('.bar-price');
+        const priceText = priceEl?.textContent?.replace(/[₹,\s]/g, '') || '0';
+
+        if (!dishName) throw new Error('Item name not found');
 
         const prev = btn.textContent;
         btn.textContent = 'Adding... ✦';
@@ -310,6 +313,10 @@ document.addEventListener('DOMContentLoaded', () => {
           price: priceText,
           qty: 1
         });
+
+        if (cartWidget) {
+          cartWidget.classList.add('open');
+        }
 
         btn.textContent = 'Added ✦';
         btn.style.background = 'var(--gold)';
